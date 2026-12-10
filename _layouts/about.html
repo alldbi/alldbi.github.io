@@ -47,8 +47,20 @@ layout: default
     </div>
     {% endif %}
 
-    <div class="clearfix">
-      {{ content }}
+    <section id="industry" class="clearfix" aria-label="Industry">
+  <p>I'm the CTO of <a href="https://autocounsel.ai/">AutoCounsel.ai</a>. I build AI systems that help law firms request medical records, track responses and prepare demand letters.</p>
+  <p>My work spans technical leadership at AutoCounsel.ai and Neptune Technologies, along with independent consulting in machine learning and computer vision.</p>
+  <h2>Selected projects</h2>
+  <h3 class="h5 mt-4">Medical record requests</h3>
+  <p>My team builds web agents that submit requests through provider portals and check for updates. When a request needs human judgment, the agent creates a task for the case manager.</p>
+  <h3 class="h5 mt-4">Document processing</h3>
+  <p>I combine computer vision, OCR and language models to extract structured data from scans. A legal document pipeline processes over <strong>20,000 pages a week</strong> with more than 95% field accuracy. A logistics pipeline handles over <strong>100,000 pages a week</strong> across invoices and freight bills.</p>
+  <h3 class="h5 mt-4">Conversational AI</h3>
+  <p>I build voice and chat assistants that retrieve answers from company documents. I evaluate factual accuracy separately from conversational tone so that a polished response never masks a wrong answer.</p>
+</section>
+<section id="academia" aria-label="Academia">
+<div class="clearfix">
+      {{ content | replace: 'I am2 a postdoctoral researcher in ', 'I conducted postdoctoral research in ' }}
     </div>
 
     {% if page.news %}
@@ -60,6 +72,35 @@ layout: default
     {% endif %}
 
 
-  </article>
+  </section>
+</article>
+<script>
+(function () {
+  const industry = document.getElementById('industry');
+  const academia = document.getElementById('academia');
+  const links = document.createElement('ul');
+  links.className = 'navbar-nav ml-auto flex-row';
+  links.innerHTML = '<li class="nav-item mr-3"><a class="nav-link" href="#industry">Industry</a></li><li class="nav-item"><a class="nav-link" href="#academia">Academia</a></li>';
+  const home = document.querySelector('nav a.nav-link[href="/"]');
+  if (home) home.parentElement.replaceWith(...links.children);
+  else industry.closest('article').before(links);
+  function render() {
+    const academic = location.hash && location.hash !== '#industry';
+    industry.hidden = !!academic;
+    academia.hidden = !academic;
+    document.querySelector('.post-header .desc').textContent = academic ? 'Machine learning and computer vision' : 'CTO, AutoCounsel.ai';
+    for (const id of ['industry','academia']) {
+      const link = document.querySelector('a[href="#' + id + '"]');
+      const active = !document.getElementById(id).hidden;
+      link.parentElement.classList.toggle('active', active);
+      if (active) link.setAttribute('aria-current','page');
+      else link.removeAttribute('aria-current');
+    }
+    if (['#industry','#academia'].includes(location.hash)) window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange', render);
+  render();
+})();
+</script>
 
 </div>
